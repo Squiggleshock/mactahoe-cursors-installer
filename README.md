@@ -14,6 +14,10 @@ Install 17 macOS Tahoe pointers, including the animated **Busy** and **Working i
 
 Previews are enlarged from the bundled [cursor files](cursors/). The gallery shows one frame of each animated pointer.
 
+### Normal Select variants
+
+![Original black arrow with white outline](docs/images/arrow-original.png) ![Arrow with the approved white-tip gradient](docs/images/arrow-gradient.png) ![Arrow with the subtle white-tip glow](docs/images/arrow-subtle.png)
+
 ## Install
 
 Designed for **Windows 11 on x64 and Arm64**. The launcher uses the built-in Windows PowerShell 5.1. If Windows in S mode or your organization’s policies block the launcher, see [Manual setup](#manual-setup).
