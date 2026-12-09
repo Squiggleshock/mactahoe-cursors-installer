@@ -2,7 +2,8 @@
 param(
     [ValidateNotNullOrEmpty()][string]$Source,
     [switch]$Restore,
-    [Parameter(DontShow)][switch]$AtSignIn
+    [Parameter(DontShow)][switch]$AtSignIn,
+    [ValidateSet('Original', 'Gradient', 'Subtle')][string]$ArrowVariant
 )
 
 Set-StrictMode -Version Latest
@@ -212,12 +213,18 @@ try {
     }
     $sourcePath = (Resolve-Path -LiteralPath $Source).ProviderPath
     if (-not [IO.Directory]::Exists($sourcePath)) { throw "Cursor source must be a folder: $sourcePath" }
+    $arrowFile = $files.Arrow
+    if ($PSBoundParameters.ContainsKey('ArrowVariant')) {
+        $arrowFile = "arrow-$($ArrowVariant.ToLowerInvariant()).cur"
+    }
     $staging = Join-Path $root ('.install-' + [guid]::NewGuid())
     [void][IO.Directory]::CreateDirectory($staging)
     try {
         foreach ($name in $files.Values) {
+            $sourceName = $name
+            if ($name -eq $files.Arrow) { $sourceName = $arrowFile }
             $copy = Join-Path $staging $name
-            [IO.File]::Copy((Join-Path $sourcePath $name), $copy)
+            [IO.File]::Copy((Join-Path $sourcePath $sourceName), $copy)
             if ([TahoeCursorApi]::LoadCursorFromFile($copy) -eq [IntPtr]::Zero) {
                 throw "Windows could not load $name as a cursor."
             }

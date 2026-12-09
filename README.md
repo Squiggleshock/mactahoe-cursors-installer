@@ -19,7 +19,7 @@ Previews are enlarged from the bundled [cursor files](cursors/). The gallery sho
 Designed for **Windows 11 on x64 and Arm64**. The launcher uses the built-in Windows PowerShell 5.1. If Windows in S mode or your organization’s policies block the launcher, see [Manual setup](#manual-setup).
 
 1. [Download the ZIP](https://github.com/Squiggleshock/mactahoe-cursors-installer/archive/refs/heads/main.zip) and extract the entire archive. Keep the `cursors` folder alongside the launchers and PowerShell script.
-2. From the Windows account that will use the pointers, double-click [`Install.cmd`](Install.cmd).
+2. From the Windows account that will use the pointers, double-click [`Install.cmd`](Install.cmd) and choose **1** for Original, **2** for Approved gradient, or **3** for Subtle glow. Run `Install.cmd` again to switch styles.
 3. Once the launcher reports success, the pointers are active. To see the saved scheme, press <kbd>Win</kbd> + <kbd>R</kbd>, enter `main.cpl`, and open the **Pointers** tab. The scheme is named **macOS Tahoe (Custom Cursors)**.
 
 Windows uses the installed copy in `%LOCALAPPDATA%\TahoeCursors`. Keep the extracted folder or ZIP handy for reinstalling or restoring.
